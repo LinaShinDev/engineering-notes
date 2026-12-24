@@ -1,22 +1,37 @@
 # Reading describe() and working with durations
 
-The rental duration column uses milliseconds. Convert it to minutes before reading the summary, keeping the original values for later checks.
+## df_bike.describe()
 
 ```python
-minutes = df_bike["Total duration (ms)"].div(60_000)
-print(minutes.describe().round(2))
+print(df_bike.describe())
 ```
 
-| Output | SQL equivalent |
-| --- | --- |
-| count | COUNT(duration_ms) excludes nulls |
-| mean, min, max | AVG, MIN, MAX |
-| 25%, 50%, 75% | PERCENTILE_CONT at 0.25, 0.50 and 0.75 |
-| std | STDDEV_SAMP |
+| Output | SQL | 메모 |
+| --- | --- | --- |
+| count | `COUNT(column)` | number of non-null values. 컬럼별로 null 제외 |
+| mean | `AVG(column)` | 평균 |
+| min | `MIN(column)` | 최솟값 |
+| 25% | `PERCENTILE_CONT(0.25)` | 제1사분위수 |
+| 50% | `PERCENTILE_CONT(0.5)` | 중앙값 |
+| 75% | `PERCENTILE_CONT(0.75)` | 제3사분위수 |
+| max | `MAX(column)` | 최댓값 |
+| std | `STDDEV_SAMP(column)` | 표본 표준편차 |
 
-Compute the interquartile range on the duration column alone. Printing two quartiles leaves the subtraction undone.
+## ms → min
 
 ```python
+# Converted milliseconds to minutes
+df_bike["Total duration(min)"] = df_bike["Total duration (ms)"].div(60000).round(2)
+```
+
+1분 = 60,000ms. 원래 컬럼은 그대로 두고 분 단위 컬럼을 추가함.
+
+## IQR
+
+75% 지점에서 25% 지점을 빼면 됨. 반올림 전 값으로 계산하려면 원래 ms 컬럼에서 시작.
+
+```python
+minutes = df_bike["Total duration (ms)"].div(60000)
 iqr = minutes.quantile(0.75) - minutes.quantile(0.25)
 ```
 
