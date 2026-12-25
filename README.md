@@ -14,6 +14,7 @@ Personal notes on system design, pandas and statistics. I use SQL as a starting 
 ## Statistics
 
 - [What makes a bike ride typical?](statistics/descriptive-statistics.md)
+- [Histogram으로 대여 시간 보기](statistics/histogram.md)
 
 <!-- RECENT_POSTS:START -->
 <!-- RECENT_POSTS:END -->

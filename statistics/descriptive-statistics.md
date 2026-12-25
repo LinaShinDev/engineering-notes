@@ -21,3 +21,19 @@ London bike rentals averaged about 22 minutes. The median was 13.6 minutes. Why 
 The maximum recorded duration was about 45 days. Before excluding long rentals, check the start and end timestamps against the recorded duration and account for the timestamp precision.
 
 [Calculating the summary in pandas](../python/pandas/02-descriptive-statistics.md)
+
+## MAD도 단위가 min인가?
+
+대여 시간이 분이면 중앙값도 분이고, 각 대여 시간에서 중앙값을 뺀 차이도 분. 절댓값을 구하고 다시 중앙값을 구해도 단위는 그대로 min.
+
+- `(duration - median).abs()` → 각 기록이 중앙값에서 몇 분 떨어져 있는지. 여기까지 실습함.
+- MAD → 위에서 구한 거리들의 중앙값.
+
+## Outlier 후보에 들어가면 빼도 되나?
+
+- Lower fence → Q1 − 1.5 × IQR
+- Upper fence → Q3 + 1.5 × IQR
+
+1.5배는 rule of thumb. 이 기준에서는 하한보다 작거나 상한보다 큰 값이 후보가 됨. 경계값과 같으면 포함하지 않으니까 `<`, `>`를 씀.
+
+오래 빌린 건지 기록에 오류가 있는 건지 아직 모르는데 바로 지워도 되나? 일단 원본은 두고 [히스토그램에서 보여줄 범위만 조정함](histogram.md).
