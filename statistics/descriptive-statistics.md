@@ -41,7 +41,23 @@ The maximum recorded duration was about 45 days. Before excluding long rentals, 
 
 The median ride lasted 13.64 minutes. At least half of the rides were within 6.79 minutes of that median.
 
+## Q1과 Q3를 손으로 구하면 pandas와 항상 같을까?
+
+**손계산하면서 적은 메모**
+
+> median을 중심으로 왼쪽이 q1, 오른쪽이 q3가 되며 중앙 두개의 평균이 q1, q3 가 됨
+
+**계산법을 비교할 때**
+
+정렬한 데이터를 두 부분으로 나눠 각각의 중앙값을 구하는 방식에서는 각 부분의 개수가 짝수일 때 가운데 두 값의 평균을 쓴다. 전체 개수가 홀수라면 가운데 값을 양쪽에 포함하는지에 따라서도 답이 달라진다.
+
+반면 pandas의 `quantile()`과 NumPy의 `percentile()`은 기본적으로 선형 보간을 쓴다. 값이 n개이고 첫 번째 위치를 0으로 세면, 비율 p에 해당하는 위치는 `(n - 1) × p`다. 위치가 정수면 그 값을 읽고, 두 위치 사이면 소수 부분만큼 다음 값 쪽으로 이동한다.
+
+영화관 대기 시간 문제처럼 NumPy 기본 기준이 주어지면 손계산도 그 기준으로 맞춰 본다. Q1과 Q3가 달라지면 IQR과 아래 경계값도 달라질 수 있다.
+
 ## Outlier 후보에 들어가면 빼도 되나?
+
+> lower fence -> q1 - (iqr * 1.5) upper fence q3 + (iqr * 1.5)
 
 - Lower fence → Q1 − 1.5 × IQR
 - Upper fence → Q3 + 1.5 × IQR
