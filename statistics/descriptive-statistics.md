@@ -26,8 +26,20 @@ The maximum recorded duration was about 45 days. Before excluding long rentals, 
 
 대여 시간이 분이면 중앙값도 분이고, 각 대여 시간에서 중앙값을 뺀 차이도 분. 절댓값을 구하고 다시 중앙값을 구해도 단위는 그대로 min.
 
-- `(duration - median).abs()` → 각 기록이 중앙값에서 몇 분 떨어져 있는지. 여기까지 실습함.
+- `(duration - median).abs()` → 각 기록이 중앙값에서 몇 분 떨어져 있는지.
 - MAD → 위에서 구한 거리들의 중앙값.
+
+예를 들어 절대편차가 [0, 2, 2, 4, 96]이면 가운데 값은 2. 마지막 값이 960으로 커져도 MAD는 2로 유지됨. 이런 걸 보고 robust to outliers라고 하는구나.
+
+### Day 1 실습에서 6.79분은 뭘 의미하지?
+
+[직접 작성한 코드](https://github.com/LinaShinDev/python_exercise_analysis/blob/5332ab4/visualization.py)에서 대여 시간의 중앙값은 13.64분, MAD는 6.79분으로 기록해 뒀다.
+
+1. `duration - median` → 중앙값 하나를 모든 대여 시간에서 빼 줌 (broadcasting).
+2. `np.abs(data_deviation)` → 짧든 길든 얼마나 떨어졌는지만 봄.
+3. `np.median(absolute_deviation)` → 그 거리들의 중앙값을 구함.
+
+The median ride lasted 13.64 minutes. At least half of the rides were within 6.79 minutes of that median.
 
 ## Outlier 후보에 들어가면 빼도 되나?
 
